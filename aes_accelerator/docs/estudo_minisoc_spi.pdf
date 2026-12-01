@@ -1,0 +1,192 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >> endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 4880 >> stream
+0.110 0.310 0.850 rg 45.0 735.0 505.0 62.0 re f
+BT 1.000 1.000 1.000 rg /F2 19 Tf 61.0 771.0 Td (Guia de Estudo: minisoc_spi.sv) Tj ET
+BT 0.880 0.930 1.000 rg /F1 11 Tf 61.0 751.0 Td (MiniSoC AES - Semana 5 | Explicacao simples e direta para estudar no celular) Tj ET
+0.150 0.390 0.920 rg 45.0 695.0 4.0 18.0 re f
+BT 0.110 0.230 0.540 rg /F2 14 Tf 56.0 699.0 Td (1. O que esse arquivo faz? \(A analogia da Recepcionista\)) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 674.0 Td (Pense no minisoc_spi.sv como a recepcionista + painel de configuracoes do chip AES. Do) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 658.5 Td (lado de fora existe um Mestre Externo \(uma CPU ou nosso Testbench\) ligado por 4 fios) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 643.0 Td (chamados SPI. Ele manda comandos de 40 bits para gravar a chave \(KEY0..3\), escolher o) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 627.5 Td (modo, ligar o PLL, dar START e perguntar o status \(DONE, BUSY, PLL_LOCKED\).) Tj ET
+1.000 0.980 0.920 rg 0.980 0.850 0.450 RG 1 w 45.0 543.0 505.0 74.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 601.0 Td (ATENCAO \(nao confundir na sabatina!\):) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 585.0 Td (O texto a ser criptografado NAO passa pela SPI! Ele entra e sai pela Memoria) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 571.0 Td (Compartilhada \(MEMORY DATA\).) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 557.0 Td (A SPI serve APENAS para configuracao, controle e leitura de status.) Tj ET
+0.150 0.390 0.920 rg 45.0 509.0 4.0 18.0 re f
+BT 0.110 0.230 0.540 rg /F2 14 Tf 56.0 513.0 Td (2. Os 4 fios da SPI e o Pacote de 40 bits) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 488.2 Td (- spi_sclk: Relogio lento da comunicacao \(ate 25 MHz\), gerado pelo mestre externo.) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 469.9 Td (- spi_cs_n: Chip Select ativo em nivel baixo \(0 = falando com o chip; 1 = em silencio\).) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 451.6 Td (- spi_mosi: Fio por onde CHEGAM os bits do mestre para o nosso chip \(1 bit por clock\).) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 433.3 Td (- spi_miso: Fio por onde o nosso chip RESPONDE os valores lidos \(1 bit por clock\).) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 414.8 Td (Protocolo SPI Mode 0 \(CPOL=0, CPHA=0\), MSB-first: o chip le spi_mosi na borda de SUBIDA) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 399.3 Td (\(posedge spi_sclk\) e atualiza spi_miso na borda de DESCIDA \(negedge spi_sclk\). MSB-first) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 383.8 Td (quer dizer que o bit 39 chega primeiro, ate o bit 0.) Tj ET
+0.080 0.110 0.180 rg 45.0 267.8 505.0 105.5 re f
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 355.3 Td (Formato do Frame de 40 bits \(Block Guide Secao 5.2\):) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 342.8 Td (+----------+-------------+---------+----------------------------------+) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 330.3 Td (|  Bit 39  | Bits 38:33  | Bit 32  |           Bits 31:0              |) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 317.8 Td (|   RWb    | ADDR \(6 b\)  |   RSV   |          DATA \(32 bits\)          |) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 305.3 Td (+----------+-------------+---------+----------------------------------+) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 292.8 Td (  0=WRITE    Endereco da    Sempre   Valor de 32 bits para gravar) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 280.3 Td (  1=READ     gaveta \(reg\)     0      \(ignorado no pedido de leitura\)) Tj ET
+0.940 0.970 1.000 rg 0.750 0.860 1.000 RG 1 w 45.0 169.8 505.0 88.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 241.8 Td (Escrita \(1 transacao\) vs. Leitura \(2 transacoes\):) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 225.8 Td (ESCRITA: O mestre envia 1 pacote com RWb = 0, ADDR e DATA. Pronto!) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 211.8 Td (LEITURA: Precisa de 2 pacotes. No 1o pacote o mestre envia RWb = 1 e ADDR = X) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 197.8 Td (\('quero ler a gaveta X'\). No 2o pacote o mestre envia um endereco vazio NOP \(0x3F\)) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 183.8 Td (so para gerar 40 clocks enquanto o chip empurra os 32 bits lidos no fio spi_miso!) Tj ET
+0.150 0.390 0.920 rg 45.0 135.8 4.0 18.0 re f
+BT 0.110 0.230 0.540 rg /F2 14 Tf 56.0 139.8 Td (3. O Codigo dividido em 4 Partes Simples) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 114.8 Td (O arquivo minisoc_spi.sv so parece grande \(250 linhas\) porque o Block Guide tem 16) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 99.3 Td (registradores que aparecem no reset, no case de escrita e no case de leitura. A logica) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 83.8 Td (real sao so 4 blocos pequenos:) Tj ET
+BT 0.45 0.50 0.58 rg /F1 9 Tf 505.0 24 Td (Pagina 1/4) Tj ET
+endstream endobj
+8 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >> endobj
+9 0 obj << /Length 4012 >> stream
+BT 0.060 0.090 0.160 rg /F2 12 Tf 45.0 782.0 Td (PARTE 1 - Recepcao Serial \(no clock spi_sclk, borda de SUBIDA\)) Tj ET
+0.080 0.110 0.180 rg 45.0 580.0 505.0 193.0 re f
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 755.0 Td (always_ff @\(posedge spi_sclk or negedge rst_n\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 742.5 Td (    if \(!rst_n\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 730.0 Td (        rx_shift <= 40'h0; bit_cnt <= 6'd0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 717.5 Td (        captured_frame <= 40'h0; spi_toggle <= 1'b0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 705.0 Td (    end else if \(!spi_cs_n\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 692.5 Td (        rx_shift <= {rx_shift[38:0], spi_mosi};) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 680.0 Td (        if \(bit_cnt == 6'd39\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 667.5 Td (            captured_frame <= {rx_shift[38:0], spi_mosi};) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 655.0 Td (            spi_toggle     <= ~spi_toggle;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 642.5 Td (            bit_cnt        <= 6'd0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 630.0 Td (        end else) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 617.5 Td (            bit_cnt <= bit_cnt + 6'd1;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 605.0 Td (    end) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 592.5 Td (end) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 559.2 Td (- rx_shift <= {rx_shift[38:0], spi_mosi}; Empurra os bits 1 casa para a esquerda e) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 543.9 Td (encaixa o novo bit de spi_mosi na direita \(montando o pacote de 40 bits\).) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 525.6 Td (- bit_cnt == 6'd39: Quando chega o 40o bit, fecha o pacote em captured_frame, INVERTE o) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 510.3 Td (sinal spi_toggle \(0->1 ou 1->0\) para avisar o dominio clk e zera bit_cnt.) Tj ET
+BT 0.060 0.090 0.160 rg /F2 12 Tf 45.0 487.8 Td (PARTE 2 - Transmissao Serial \(no clock spi_sclk, borda de DESCIDA\)) Tj ET
+0.080 0.110 0.180 rg 45.0 360.8 505.0 118.0 re f
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 460.8 Td (always_ff @\(negedge spi_sclk or negedge rst_n\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 448.3 Td (    if \(!rst_n\)          spi_miso <= 1'b0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 435.8 Td (    else if \(spi_cs_n\)   spi_miso <= 1'b0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 423.3 Td (    else if \(bit_cnt >= 6'd8 && bit_cnt <= 6'd39\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 410.8 Td (        spi_miso <= read_data_reg[6'd39 - bit_cnt];) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 398.3 Td (    else) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 385.8 Td (        spi_miso <= 1'b0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 373.3 Td (end) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 340.0 Td (- Por que negedge spi_sclk? No SPI Mode 0, o escravo atualiza spi_miso na descida para o) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 324.7 Td (mestre ler estavel na proxima subida.) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 306.4 Td (- read_data_reg[39 - bit_cnt]: Nos primeiros 8 bits \(cabecalho\), MISO fica em 0. De) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 291.1 Td (bit_cnt=8 ate 39, envia do bit 31 \(39-8\) ate o bit 0 \(39-39\) de read_data_reg!) Tj ET
+BT 0.060 0.090 0.160 rg /F2 12 Tf 45.0 268.6 Td (PARTE 3 - A Ponte entre Clocks / CDC \(Toggle Synchronizer\)) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 248.6 Td (A Parte 1 roda no clock lento spi_sclk \(ate 25 MHz\) e o banco de registradores roda no) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 233.1 Td (clock rapido clk \(2 GHz\). Como sao relogios independentes, cruzar um fio direto causa) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 217.6 Td (metaestabilidade.) Tj ET
+BT 0.45 0.50 0.58 rg /F1 9 Tf 505.0 24 Td (Pagina 2/4) Tj ET
+endstream endobj
+10 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >> endobj
+11 0 obj << /Length 5094 >> stream
+0.080 0.110 0.180 rg 45.0 654.0 505.0 143.0 re f
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 779.0 Td (always_ff @\(posedge clk or negedge rst_n\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 766.5 Td (    if \(!rst_n\) begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 754.0 Td (        toggle_ff1 <= 1'b0; toggle_ff2 <= 1'b0; toggle_ff3 <= 1'b0;) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 741.5 Td (    end else begin) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 729.0 Td (        toggle_ff1 <= spi_toggle; // 1o flip-flop sincronizador) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 716.5 Td (        toggle_ff2 <= toggle_ff1; // 2o flip-flop \(sinal estavel\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 704.0 Td (        toggle_ff3 <= toggle_ff2; // 3o flip-flop \(valor anterior\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 691.5 Td (    end) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 679.0 Td (end) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 666.5 Td (assign frame_ready = \(toggle_ff2 ^ toggle_ff3\);) Tj ET
+0.940 0.990 0.950 rg 0.730 0.940 0.800 RG 1 w 45.0 542.0 505.0 102.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 628.0 Td (Como o truque dos 3 flip-flops funciona?) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 612.0 Td (1. toggle_ff1 e toggle_ff2 sincronizam spi_toggle para o dominio clk sem) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 598.0 Td (metaestabilidade.) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 584.0 Td (2. toggle_ff3 guarda o valor que toggle_ff2 tinha 1 ciclo atras.) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 570.0 Td (3. Quando spi_toggle inverte, por EXATAMENTE 1 ciclo de clk toggle_ff2 fica) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 556.0 Td (diferente de toggle_ff3 -> o XOR \(^\) da 1 e gera o pulso frame_ready = 1!) Tj ET
+BT 0.060 0.090 0.160 rg /F2 12 Tf 45.0 517.0 Td (PARTE 4 - Banco de Registradores \(no dominio clk always-on\)) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 497.0 Td (Logo apos a Parte 3, quebramos captured_frame em frame_rwb \([39]\), frame_addr \([38:33]\)) Tj ET
+BT 0.120 0.160 0.230 rg /F1 11 Tf 45.0 481.5 Td (e frame_data \([31:0]\). A cada subida de clk:) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 460.2 Td (- 1. cfg_start_o <= 1'b0; Por padrao, START sempre volta para 0 \(write-one-pulse: dura) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 444.9 Td (apenas 1 ciclo de clk quando alguem escreve 1 no bit 0 de AES_CONTROL\).) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 426.6 Td (- 2. Se frame_ready == 1 e frame_rwb == 0 \(ESCRITA\): Um case\(frame_addr\) grava) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 411.3 Td (frame_data na gaveta certa \(0x00..0x0B e 0x0E\). Registradores somente leitura \(0x0C,) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 396.0 Td (0x0D, 0x0F\) caem no default vazio e NAO mudam!) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 377.7 Td (- 3. Se frame_ready == 1 e frame_rwb == 1 \(LEITURA\): Um case\(frame_addr\) copia a gaveta) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 362.4 Td (pedida para read_data_reg, pronto para a Parte 2 responder no spi_miso na transacao) Tj ET
+BT 0.120 0.160 0.230 rg /F1 10.8 Tf 53.0 347.1 Td (seguinte.) Tj ET
+0.150 0.390 0.920 rg 45.0 315.6 4.0 18.0 re f
+BT 0.110 0.230 0.540 rg /F2 14 Tf 56.0 319.6 Td (4. Mapa de Registradores \(Block Guide Secao 6\)) Tj ET
+0.080 0.110 0.180 rg 45.0 137.6 505.0 168.0 re f
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 287.6 Td (Addr   Nome            Acesso  Descricao) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 275.1 Td (--------------------------------------------------------------------) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 262.6 Td (0x00   KEY0..KEY3      R/W     Chave AES 128 bits \(0x00 a 0x03\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 250.1 Td (0x04   IV0..IV3        R/W     Vetor IV 128 bits  \(0x04 a 0x07\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 237.6 Td (0x08   COUNTER_HI/LO   R/W     Contador 64 bits   \(0x08 e 0x09\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 225.1 Td (0x0A   NUM_BLOCKS      R/W     Qtd de blocos 1..256 \(32 bits\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 212.6 Td (0x0B   AES_CONTROL     R/W     [4:2]MODE, [1]DECRYPT, [0]START\(1-clk\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 200.1 Td (0x0C   AES_STATUS      R       [11:3]BLOCKS_DONE [2]ERR [1]DONE [0]BUSY) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 187.6 Td (0x0D   VERSION         R       Versao fixa \(32'h0001_0000\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 175.1 Td (0x0E   SYSTEM_CONTROL  R/W     [3:2]PLL_DIV [1]PLL_EN [0]MEM_SEL_AES) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 162.6 Td (0x0F   SYSTEM_STATUS   R       [0]PLL_LOCKED \(vindo do PLL\)) Tj ET
+BT 0.900 0.940 0.980 rg /F3 9.2 Tf 55.0 150.1 Td (0x3F   NOP             -       Endereco vazio na 2a transacao de READ) Tj ET
+0.150 0.390 0.920 rg 45.0 103.6 4.0 18.0 re f
+BT 0.110 0.230 0.540 rg /F2 14 Tf 56.0 107.6 Td (5. Perguntas Classicas de Sabatina \(Respostas Prontas\)) Tj ET
+BT 0.45 0.50 0.58 rg /F1 9 Tf 505.0 24 Td (Pagina 3/4) Tj ET
+endstream endobj
+12 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >> endobj
+13 0 obj << /Length 2767 >> stream
+0.940 0.970 1.000 rg 0.750 0.860 1.000 RG 1 w 45.0 723.0 505.0 74.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 781.0 Td (1. Por que o SPI usa clk \(always-on\) em vez de sys_clk do PLL?) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 765.0 Td (Regra de bootstrap \(Secao 2.2\): quando o chip liga, o PLL comeca desligado e) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 751.0 Td (sys_clk esta parado. O SPI precisa de clk always-on para o software conseguir) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 737.0 Td (configurar e ligar o PLL!) Tj ET
+0.940 0.970 1.000 rg 0.750 0.860 1.000 RG 1 w 45.0 639.0 505.0 74.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 697.0 Td (2. Como voce resolveu o CDC entre spi_sclk e clk?) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 681.0 Td (Com sincronizacao de toggle \(Secao 5.3\): ao completar 40 bits em spi_sclk,) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 667.0 Td (invertemos spi_toggle; no dominio clk, passamos por 3 flip-flops e fazemos XOR) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 653.0 Td (\(ff2 ^ ff3\) para gerar o pulso frame_ready de 1 ciclo.) Tj ET
+0.940 0.970 1.000 rg 0.750 0.860 1.000 RG 1 w 45.0 569.0 505.0 60.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 613.0 Td (3. O que acontece se alguem escrever num registrador somente leitura \(R\)?) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 597.0 Td (Nada! Enderecos como AES_STATUS \(0x0C\), VERSION \(0x0D\) e SYSTEM_STATUS \(0x0F\) nao) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 583.0 Td (estao no case de escrita e caem no default vazio, ficando protegidos.) Tj ET
+0.940 0.970 1.000 rg 0.750 0.860 1.000 RG 1 w 45.0 485.0 505.0 74.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 543.0 Td (4. Por que NUM_BLOCKS tem 32 bits se o maximo e 256?) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 527.0 Td (Para o AES Engine detectar configuracao invalida \(ERROR=1\) se alguem escrever um) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 513.0 Td (valor grande como 513 \(que em 9 bits viraria 1 e enganaria o detector\), e para a) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 499.0 Td (leitura SPI devolver os 32 bits exatos.) Tj ET
+0.940 0.970 1.000 rg 0.750 0.860 1.000 RG 1 w 45.0 401.0 505.0 74.0 re B
+BT 0.100 0.220 0.500 rg /F2 10.8 Tf 55.0 459.0 Td (5. Esse codigo esta pronto para Sintese no Design Compiler?) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 443.0 Td (Sim! Zero latches, 1 unico clock e 1 unico reset assincrono \(negedge rst_n\) por) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 429.0 Td (always_ff, caminhos combinacionais curtos para fechar em 2 GHz e CDC padrao por 3) Tj ET
+BT 0.150 0.200 0.280 rg /F1 10.3 Tf 55.0 415.0 Td (flip-flops.) Tj ET
+BT 0.45 0.50 0.58 rg /F1 9 Tf 505.0 24 Td (Pagina 4/4) Tj ET
+endstream endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000429 00000 n 
+0000000575 00000 n 
+0000005507 00000 n 
+0000005653 00000 n 
+0000009717 00000 n 
+0000009865 00000 n 
+0000015012 00000 n 
+0000015160 00000 n 
+trailer << /Size 14 /Root 1 0 R >>
+startxref
+17980
+%%EOF

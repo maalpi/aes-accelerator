@@ -11,14 +11,18 @@ RTL_FILES = $(RTL_DIR)/minisoc_aes/minisoc_aes_sbox.sv \
             $(RTL_DIR)/minisoc_aes/minisoc_aes_inv_mix_columns.sv \
             $(RTL_DIR)/minisoc_aes/minisoc_aes_key_exp.sv \
             $(RTL_DIR)/minisoc_aes/minisoc_aes_dp.sv \
+            $(RTL_DIR)/minisoc_aes/minisoc_aes_ctrl.sv \
+            $(RTL_DIR)/minisoc_aes/minisoc_aes_top.sv \
+            $(RTL_DIR)/minisoc_mem/minisoc_mem_mux.sv \
+            $(RTL_DIR)/minisoc_mem/minisoc_memory.sv \
             $(RTL_DIR)/minisoc_pll/minisoc_pll_mock.sv \
             $(RTL_DIR)/minisoc_spi/minisoc_spi.sv
 
-# Por padrão, roda o testbench da Semana 5 (tb_minisoc_spi).
+# Por padrão, roda o testbench da Semana 6 (tb_minisoc_aes_top).
 # Para rodar outro TB individual, basta usar:
-#   make TOP=tb_minisoc_pll_mock
-#   make TOP=tb_minisoc_aes_dp
-TOP ?= tb_minisoc_spi
+#   make TOP=tb_minisoc_memory
+#   make TOP=tb_minisoc_spi
+TOP ?= tb_minisoc_aes_top
 TB_FILES = $(wildcard tb/tb_*/$(TOP).sv)
 
 TIMESCALE = 1ns/1ps
@@ -57,7 +61,9 @@ ALL_TBS = tb_minisoc_aes_sbox \
           tb_minisoc_aes_key_exp \
           tb_minisoc_aes_dp \
           tb_minisoc_pll_mock \
-          tb_minisoc_spi
+          tb_minisoc_spi \
+          tb_minisoc_memory \
+          tb_minisoc_aes_top
 
 test_all:
 	vlogan $(VLOGAN_FLAGS) $(RTL_FILES) tb/tb_*/*.sv
